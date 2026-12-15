@@ -1,5 +1,6 @@
 # Android / Gradle
 .gradle/
+.kotlin/
 **/build/
 local.properties
 .idea/
@@ -7,6 +8,13 @@ local.properties
 .externalNativeBuild/
 .cxx/
 captures/
+*.apk
+*.aab
+
+# Local planning material
+/docs/
+*.pdf
+*.docx
 
 # Signing and local secrets
 *.jks
@@ -14,6 +22,10 @@ captures/
 keystore.properties
 .env
 .env.*
+secrets.properties
+*.pem
+*.p12
+*.pfx
 
 # OS
 .DS_Store

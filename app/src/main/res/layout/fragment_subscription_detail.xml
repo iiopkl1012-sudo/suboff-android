@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    android:id="@+id/detailScroll"
+    xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding">
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:id="@+id/back"
+            android:text="@string/back"
+            style="@style/Widget.SubOff.Button.Back" />
+        
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+            <TextView
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="@string/detail"
+                android:textAppearance="@style/Text.SubOff.Title"
+                android:accessibilityHeading="true" />
+            
+        </LinearLayout>
+        
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg">
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/content_card_padding">
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center_vertical">
+                    <ImageView
+                        android:layout_width="@dimen/tile" android:layout_height="@dimen/tile"
+                        android:id="@+id/categoryIcon"
+                        android:importantForAccessibility="no"
+                        android:background="@drawable/bg_icon_tile" android:padding="@dimen/space_md" />
+                    
+                    <LinearLayout
+                        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:layout_marginStart="@dimen/space_sm">
+                        <TextView
+                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:id="@+id/serviceName"
+                            android:textAppearance="@style/Text.SubOff.Section" />
+                        
+                        <TextView
+                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:id="@+id/categoryName"
+                            android:textAppearance="@style/Text.SubOff.Body" />
+                    </LinearLayout>
+                </LinearLayout>
+                
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:id="@+id/statusBadge"
+                    style="@style/Widget.SubOff.Badge"
+                    android:layout_marginTop="@dimen/space_md" />
+                
+                <TextView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:id="@+id/priceCycle"
+                    android:textAppearance="@style/Text.SubOff.Section"
+                    android:layout_marginTop="@dimen/space_md" />
+                
+                <TextView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:id="@+id/billingBase"
+                    android:textAppearance="@style/Text.SubOff.Body"
+                    android:layout_marginTop="@dimen/space_sm" />
+                <TextView
+                    android:id="@+id/nextPayment"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/Text.SubOff.Label"
+                    android:layout_marginTop="@dimen/space_sm" />
+                <TextView
+                    android:id="@+id/paymentBadge"
+                    style="@style/Widget.SubOff.Badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:visibility="gone" />
+                
+                <TextView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:id="@+id/trialInfo"
+                    android:textAppearance="@style/Text.SubOff.Body"
+                    android:layout_marginTop="@dimen/space_xs" />
+                <TextView
+                    android:id="@+id/trialBadge"
+                    style="@style/Widget.SubOff.Badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:visibility="gone" />
+                <TextView
+                    android:id="@+id/canceledDate"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textAppearance="@style/Text.SubOff.Body"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/review_title"
+            android:textAppearance="@style/Text.SubOff.Section"
+            android:layout_marginTop="@dimen/space_section" android:accessibilityHeading="true" />
+        
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md">
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/content_card_padding">
+                <TextView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:id="@+id/lastReview" android:accessibilityLiveRegion="polite"
+                    android:textAppearance="@style/Text.SubOff.Body" />
+                <TextView
+                    android:id="@+id/reviewAdvice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/Text.SubOff.Body"
+                    android:background="@drawable/bg_trial"
+                    android:textColor="@color/warning_ink"
+                    android:padding="@dimen/space_md"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:visibility="gone" />
+                <TextView
+                    android:id="@+id/reviewQuestion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_lg"
+                    android:text="@string/review_question" android:accessibilityHeading="true"
+                    android:textAppearance="@style/Text.SubOff.Label" />
+                
+                <RadioGroup
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:id="@+id/usageFrequency"
+                    android:orientation="vertical" android:layout_marginTop="@dimen/space_sm">
+                    <com.google.android.material.radiobutton.MaterialRadioButton
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:id="@+id/often"
+                        android:text="@string/often" android:minHeight="@dimen/touch" />
+                    
+                    <com.google.android.material.radiobutton.MaterialRadioButton
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:id="@+id/sometimes"
+                        android:text="@string/sometimes" android:minHeight="@dimen/touch" />
+                    
+                    <com.google.android.material.radiobutton.MaterialRadioButton
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:id="@+id/rarely"
+                        android:text="@string/rarely" android:minHeight="@dimen/touch" />
+                    
+                    <com.google.android.material.radiobutton.MaterialRadioButton
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:id="@+id/never"
+                        android:text="@string/never" android:minHeight="@dimen/touch" />
+                </RadioGroup>
+                
+                <TextView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:id="@+id/reviewSelectionError"
+                    android:text="@string/review_required"
+                    android:textAppearance="@style/Text.SubOff.Body"
+                    android:textColor="@color/error"
+                    android:accessibilityLiveRegion="polite"
+                    android:visibility="gone" />
+                
+                <com.google.android.material.button.MaterialButton
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:id="@+id/saveReview"
+                    android:text="@string/save_review"
+                    android:layout_marginTop="@dimen/space_md" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:id="@+id/editSubscription"
+            android:text="@string/edit"
+            style="@style/Widget.SubOff.Button.Outline"
+            android:layout_marginTop="@dimen/space_lg" />
+        
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:id="@+id/cancelSubscription"
+            android:text="@string/cancel_subscription"
+            style="@style/Widget.SubOff.Button.Outline"
+            android:layout_marginTop="@dimen/space_sm" android:textColor="@color/error" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

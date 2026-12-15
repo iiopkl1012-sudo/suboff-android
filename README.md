@@ -11,7 +11,7 @@
 
 ## 주요 기능
 
-| 기능 | 계획 |
+| 기능 | 구현 내용 |
 | --- | --- |
 | 구독 등록 및 관리 | 서비스명, 카테고리, 요금, 결제 주기·기준일, 무료 체험 정보를 등록·수정하고 해지 상태로 변경 |
 | 결제 일정 관리 | 다음 결제 예정일과 무료 체험 종료일, 종료 임박 서비스 표시 |
@@ -21,14 +21,16 @@
 
 해지 처리는 앱 내부의 관리 상태를 변경하는 기능입니다. 실제 서비스의 구독을 자동으로 해지하지 않습니다.
 
-## 기술 계획
+## 기술 구성
 
-- Kotlin, Android Studio
-- Fragment 및 XML 레이아웃
-- Navigation Component
-- RecyclerView
-- Room (Entity, DAO, Database), Repository
-- Kotlin 날짜 계산 및 금액 계산 로직
+| 항목 | 구성 |
+| --- | --- |
+| 개발 도구 | Android Studio, JDK 17, Gradle Wrapper 9.6.0 |
+| Android 빌드 | Android Gradle Plugin 9.0.1, KSP 2.3.4, Android SDK 플랫폼 36.1 |
+| 지원 API | 최소 API 26 (Android 8.0), 대상 API 36 |
+| 화면 | Kotlin, Fragment, XML, View Binding, Material Components, Navigation Component, RecyclerView |
+| 데이터 | Room 2.7.2, SQLite, Repository, Coroutines와 Flow |
+| 앱 버전 | `0.1.0` (`com.suboff.android`) |
 
 ## 화면 구성
 
@@ -47,9 +49,49 @@
 | 13~14주차 | 결제 일정·이용 점검·지출 분석 | 날짜 계산, 무료 체험 안내, 이용 빈도 기록, 절약액 계산 |
 | 15~16주차 | 통합 테스트 및 최종 완성 | 오류 수정, UI 개선, GitHub 정리, 시연 준비 |
 
-## 설계 문서
+## 설치 및 실행
 
-- [화면 및 데이터 설계](docs/DESIGN.md)
-- [구현 체크리스트](docs/ROADMAP.md)
+1. 압축을 풀고 Android Studio에서 `settings.gradle.kts`가 있는 `SubOff` 폴더를 엽니다.
+2. Gradle JDK를 17로 설정합니다. SDK Manager에서 Android API 36.1 플랫폼과 SDK Build-Tools 36.0.0을 설치한 뒤 Gradle 동기화를 실행합니다. 첫 동기화에는 Gradle과 의존성을 다운로드할 인터넷 연결이 필요합니다.
+3. API 26 이상의 에뮬레이터 또는 Android 기기를 선택하고 `app` 구성을 실행합니다. 최초 실행에는 구독 목록이 비어 있으므로 홈의 **구독 등록**에서 시연을 시작할 수 있습니다.
 
-원본 기획서의 개인 식별 정보와 PDF는 이 저장소에 포함하지 않습니다.
+### 명령줄 빌드 및 APK 설치
+
+명령줄에서는 JDK 17을 `JAVA_HOME`으로, 설치한 Android SDK 위치를 `ANDROID_HOME`으로 설정합니다. Android Studio에서 생성하는 `local.properties`도 기기별 SDK 위치를 지정하는 데 사용할 수 있습니다.
+
+Windows 터미널에서는 프로젝트 루트에서 다음 명령으로 단위 테스트를 실행하고 제출용 디버그 APK를 빌드합니다.
+
+```powershell
+.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug
+```
+
+APK는 `app/build/outputs/apk/debug/app-debug.apk`에 생성됩니다. Android 8.0(API 26) 이상의 기기에 설치할 수 있습니다. Android SDK의 `platform-tools`가 PATH에 있으면 `adb install -r app/build/outputs/apk/debug/app-debug.apk`로 설치할 수 있습니다. 업데이트 설치에는 이전 설치와 같은 서명이 필요합니다.
+
+macOS 또는 Linux에서는 동일한 태스크를 `bash ./gradlew :app:testDebugUnitTest :app:assembleDebug`로 실행할 수 있습니다.
+
+## 동작 기준
+
+홈, 구독 목록, 상세 및 지출 분석 화면은 로컬 Room 데이터베이스를 조회합니다. 신규 설치에서는 구독이 비어 있습니다. 등록·수정과 SubOff 내부 해지 상태 변경은 실제 저장됩니다. 해지는 기존 점검 기록을 보존하며, 외부 서비스의 결제 중단은 해당 서비스에서 직접 처리해야 합니다.
+
+결제 예정일은 등록한 결제 기준일과 주기를 사용해 기기의 현지 날짜 기준으로 계산합니다. 무료 체험 종료 안내는 별도로 등록한 체험 종료일을 사용합니다. 홈에는 7일 이내의 예정 결제와 종료 예정 또는 경과한 무료 체험이 표시됩니다.
+
+상세 화면에서 최근 30일 이용 빈도를 직접 기록할 수 있습니다. 최신 유효 기록의 나이가 30일 미만일 때만 저이용 추천에 사용하며, 기록이 없으면 첫 점검, 30일 이상 지나면 재점검을 안내합니다. 해지된 구독은 기존 점검 이력을 보존합니다.
+
+### 구독료와 예상 절약액
+
+- 월간 요금은 12배 하여 연간 환산하고, 연간 요금은 그대로 합산합니다. 원래 연간 금액을 정확히 유지하고, 월평균은 합산한 연간 금액을 12로 나눈 뒤 표시할 때만 원 단위로 반올림합니다.
+- 활성 유료 구독이 현재 예상 비용과 카테고리별 비중의 기준입니다. 무료 체험의 전환 예상 비용은 별도로 표시하며, 종료일이 지났거나 확인할 수 없는 경우에는 전환 상태를 확인하도록 안내합니다.
+- 최근 30일 미만에 거의 사용하지 않거나 전혀 사용하지 않았다고 기록한 활성 유료 구독의 환산 비용을 예상 절약액으로 계산합니다. 무료 체험의 전환 방지 가능 비용은 별도로 표시합니다.
+- 카테고리 비중과 절약 가능 비율은 반올림 전 연간 환산 합계로 계산합니다. 예상 구독료는 등록된 상태와 요금이 유지된다는 가정에 따른 값입니다.
+
+## Room 데이터베이스 확인
+
+API 26 이상 디버그 기기에서 앱을 실행하고 홈 또는 목록을 연 뒤, Android Studio의 **View → Tool Windows → App Inspection → Database Inspector**로 이동합니다. `com.suboff.android` 프로세스에서 `suboff_database`를 선택하면 `Subscription`과 `UsageReview`를 열 수 있습니다. 자동으로 추가되는 구독은 없으므로 최초 실행의 두 테이블은 비어 있습니다.
+
+내보낸 스키마는 `app/schemas/com.suboff.android.data.local.AppDatabase/1.json`에 있습니다. 스키마를 변경할 때 버전을 올리고 `AppDatabase`의 Room 빌더에 해당 마이그레이션을 등록합니다.
+
+## 최종 테스트 결과
+
+- 단위 테스트 28개를 통과했습니다. 결제 일정 13개, 이용 현황 점검 7개, 지출 계산 8개입니다.
+- Android 13(API 33) 에뮬레이터에서 구독 등록·수정·해지, 결제일과 무료 체험 표시, 이용 점검, 지출 재계산, 재실행 후 Room 데이터 보존을 확인했습니다.
+- 디버그 서명 APK의 설치와 최초 화면 표시를 확인했습니다. 실제 기기, API 26 실행, TalkBack 음성 탐색, 실행 중 자정·시간대 변경은 미검증 항목입니다.

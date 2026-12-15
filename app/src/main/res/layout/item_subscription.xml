@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/space_md" android:screenReaderFocusable="true" android:clickable="true" android:focusable="true">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/content_card_padding">
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="top">
+            <ImageView
+                android:layout_width="@dimen/tile" android:layout_height="@dimen/tile"
+                android:id="@+id/categoryIcon"
+                android:importantForAccessibility="no"
+                android:background="@drawable/bg_icon_tile" android:padding="@dimen/space_md" />
+            
+            <LinearLayout
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginStart="@dimen/space_sm">
+                <TextView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:id="@+id/serviceName"
+                    android:textAppearance="@style/Text.SubOff.Label" />
+                
+                <TextView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:id="@+id/categoryName"
+                    android:textAppearance="@style/Text.SubOff.Body" />
+            </LinearLayout>
+            
+            <ImageView
+                android:layout_width="@dimen/icon" android:layout_height="@dimen/icon"
+                android:src="@drawable/ic_chevron"
+                android:importantForAccessibility="no" />
+        </LinearLayout>
+        
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:id="@+id/priceCycle"
+            android:textAppearance="@style/Text.SubOff.Label"
+            android:layout_marginTop="@dimen/space_md" />
+        
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:id="@+id/nextPayment"
+            android:textAppearance="@style/Text.SubOff.Body"
+            android:layout_marginTop="@dimen/space_xs" />
+        
+        <com.google.android.material.chip.ChipGroup
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            app:chipSpacingHorizontal="@dimen/space_sm">
+            <TextView
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:id="@+id/statusBadge"
+                style="@style/Widget.SubOff.Badge" />
+            
+            <TextView
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:id="@+id/trialBadge"
+                style="@style/Widget.SubOff.Badge" />
+            
+            <TextView
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:id="@+id/paymentBadge"
+                style="@style/Widget.SubOff.Badge" />
+            <TextView
+                android:id="@+id/reviewBadge"
+                style="@style/Widget.SubOff.Badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+        </com.google.android.material.chip.ChipGroup>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

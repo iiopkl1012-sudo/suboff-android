@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#536DFE</color>
+    <color name="primary_ink">#394FCB</color>
+    <color name="background">#F5F7FB</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#182230</color>
+    <color name="text_secondary">#556176</color>
+    <color name="success">#16A34A</color>
+    <color name="success_ink">#15703A</color>
+    <color name="success_tint">#EAF8EF</color>
+    <color name="warning">#F59E0B</color>
+    <color name="warning_ink">#854D0E</color>
+    <color name="warning_tint">#FFF4D9</color>
+    <color name="error">#DC2626</color>
+    <color name="stroke">#E3E8F1</color>
+    <color name="primary_tint">#EDF0FF</color>
+    <color name="hero">#252E65</color>
+    <color name="hero_muted">#D9DFFE</color>
+    <color name="muted">#EEF1F6</color>
+    <color name="chart_music">#783CB6</color>
+    <color name="chart_cloud">#227D93</color>
+</resources>

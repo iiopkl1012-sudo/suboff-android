@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    android:id="@+id/analysisScroll"
+    xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding">
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+            <TextView
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="@string/analysis"
+                android:textAppearance="@style/Text.SubOff.Title"
+                android:accessibilityHeading="true" />
+            
+        </LinearLayout>
+        
+        <include
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:id="@+id/emptyState"
+            layout="@layout/view_empty_state"
+            android:visibility="gone" android:layout_marginTop="@dimen/space_lg" />
+        
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:id="@+id/analysisContent"
+            android:visibility="gone">
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg" app:cardBackgroundColor="@color/hero" app:strokeWidth="@dimen/zero">
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/content_card_padding">
+                    <TextView
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="@string/expense_monthly"
+                        android:textAppearance="@style/Text.SubOff.Label"
+                        android:textColor="@color/hero_muted" />
+                    
+                    <TextView
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:id="@+id/monthlyTotal"
+                        android:textAppearance="@style/Text.SubOff.Amount"
+                        android:layout_marginTop="@dimen/space_sm" android:textColor="@color/surface" />
+                    
+                    <TextView
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:id="@+id/activeCount"
+                        android:textAppearance="@style/Text.SubOff.Body"
+                        android:layout_marginTop="@dimen/space_sm" android:textColor="@color/hero_muted" />
+                    
+                    <TextView
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="@string/expense_annual"
+                        android:textAppearance="@style/Text.SubOff.Body"
+                        android:layout_marginTop="@dimen/space_lg" android:textColor="@color/hero_muted" />
+                    
+                    <TextView
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:id="@+id/annualTotal"
+                        android:textAppearance="@style/Text.SubOff.Section"
+                        android:textColor="@color/surface" />
+                    <TextView
+                        android:id="@+id/estimateNote"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_md"
+                        android:textAppearance="@style/Text.SubOff.Body" android:textColor="@color/hero_muted" android:text="@string/expense_estimate_note" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            
+            <TextView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/category_spend"
+                android:textAppearance="@style/Text.SubOff.Section"
+                android:layout_marginTop="@dimen/space_section" android:accessibilityHeading="true" />
+            
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md">
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/content_card_padding">
+                    <LinearLayout
+                        android:id="@+id/categoryChart"
+                        android:layout_width="match_parent" android:layout_height="@dimen/space_lg"
+                        android:background="@color/muted" android:importantForAccessibility="no"
+                        android:orientation="horizontal" />
+                    <LinearLayout
+                        android:id="@+id/categoryLegend"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                    <TextView
+                        android:id="@+id/categoryEmpty"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="@string/expense_category_empty"
+                        android:textAppearance="@style/Text.SubOff.Body" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            
+            <TextView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/savings"
+                android:textAppearance="@style/Text.SubOff.Section"
+                android:layout_marginTop="@dimen/space_section" android:accessibilityHeading="true" />
+            
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md" app:cardBackgroundColor="@color/success_tint" app:strokeWidth="@dimen/zero">
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/content_card_padding">
+                    <TextView
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="@string/savings_explainer"
+                        android:textAppearance="@style/Text.SubOff.Body" />
+                    
+                    <TextView
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="@string/month_savings"
+                        android:textAppearance="@style/Text.SubOff.Body"
+                        android:layout_marginTop="@dimen/space_md" />
+                    
+                    <TextView
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:id="@+id/monthlySavings"
+                        android:textAppearance="@style/Text.SubOff.Section"
+                        android:textColor="@color/success_ink" />
+                    
+                    <TextView
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="@string/year_savings"
+                        android:textAppearance="@style/Text.SubOff.Body"
+                        android:layout_marginTop="@dimen/space_md" />
+                    
+                    <TextView
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:id="@+id/annualSavings"
+                        android:textAppearance="@style/Text.SubOff.Label"
+                        android:textColor="@color/success_ink" />
+                    <TextView
+                        android:id="@+id/savingsDetails"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_md"
+                        android:textAppearance="@style/Text.SubOff.Body" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <TextView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/low_usage_title"
+                android:textAppearance="@style/Text.SubOff.Section"
+                android:layout_marginTop="@dimen/space_section" android:accessibilityHeading="true" />
+            
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:id="@+id/reviewList" android:layout_marginTop="@dimen/space_md" />
+            
+            <include
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:id="@+id/reviewEmpty"
+                layout="@layout/view_empty_state"
+                android:visibility="gone" android:layout_marginTop="@dimen/space_md" />
+            
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/trialCostsCard"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_section">
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="@dimen/content_card_padding">
+                    <TextView
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="@string/expense_trial_title" android:accessibilityHeading="true"
+                        android:textAppearance="@style/Text.SubOff.Section" />
+                    <TextView
+                        android:id="@+id/trialCosts"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_md"
+                        android:textAppearance="@style/Text.SubOff.Body" />
+                    <LinearLayout
+                        android:id="@+id/trialSavingsList"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

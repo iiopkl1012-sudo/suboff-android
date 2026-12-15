@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SubOff" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary_ink</item>
+        <item name="colorPrimaryContainer">@color/primary_tint</item>
+        <item name="colorOnPrimaryContainer">@color/primary_ink</item>
+        <item name="colorSecondaryContainer">@color/primary_tint</item>
+        <item name="colorOnSecondaryContainer">@color/primary_ink</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorError">@color/error</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="materialButtonStyle">@style/Widget.SubOff.Button</item>
+        <item name="materialCardViewStyle">@style/Widget.SubOff.Card</item>
+    </style>
+</resources>

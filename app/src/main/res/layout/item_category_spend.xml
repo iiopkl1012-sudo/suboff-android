@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical"
+    xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_marginBottom="@dimen/space_lg">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical">
+        <TextView
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:id="@+id/categoryName"
+            android:textAppearance="@style/Text.SubOff.Label" />
+        
+        <TextView
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:id="@+id/categoryAmount"
+            android:textAppearance="@style/Text.SubOff.Label"
+            android:layout_marginStart="@dimen/space_sm" />
+    </LinearLayout>
+    
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:layout_marginTop="@dimen/space_sm">
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:id="@+id/categoryProgress"
+            android:layout_weight="1" app:trackThickness="@dimen/chart_track" app:trackCornerRadius="@dimen/chart_track" app:trackColor="@color/muted" />
+        
+        <TextView
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:id="@+id/categoryPercent"
+            android:textAppearance="@style/Text.SubOff.Body"
+            android:minWidth="@dimen/chart_label_width"
+            android:gravity="end"
+            android:layout_marginStart="@dimen/space_sm" />
+    </LinearLayout>
+</LinearLayout>

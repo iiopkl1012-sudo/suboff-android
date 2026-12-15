@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/space_2xl">
+        <ImageView
+            android:layout_width="@dimen/tile" android:layout_height="@dimen/tile"
+            android:src="@drawable/ic_list"
+            android:importantForAccessibility="no"
+            android:layout_gravity="center_horizontal" android:background="@drawable/bg_icon_tile" android:padding="@dimen/space_md" />
+        
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:id="@+id/emptyTitle"
+            android:textAppearance="@style/Text.SubOff.Label"
+            android:layout_marginTop="@dimen/space_md" android:gravity="center" />
+        
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:id="@+id/emptyBody"
+            android:textAppearance="@style/Text.SubOff.Body"
+            android:layout_marginTop="@dimen/space_xs" android:gravity="center" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

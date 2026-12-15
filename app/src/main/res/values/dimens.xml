@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_sm">8dp</dimen>
+    <dimen name="space_md">12dp</dimen>
+    <dimen name="space_lg">16dp</dimen>
+    <dimen name="space_xl">20dp</dimen>
+    <dimen name="space_2xl">24dp</dimen>
+    <dimen name="space_section">28dp</dimen>
+    <dimen name="touch">48dp</dimen>
+    <dimen name="icon">24dp</dimen>
+    <dimen name="tile">44dp</dimen>
+    <dimen name="card_corner">20dp</dimen>
+    <dimen name="control_corner">14dp</dimen>
+    <dimen name="chart_track">8dp</dimen>
+    <dimen name="chart_label_width">48dp</dimen>
+    <dimen name="stroke_width">1dp</dimen>
+    <dimen name="zero">0dp</dimen>
+    <dimen name="screen_padding">16dp</dimen>
+    <dimen name="content_card_padding">12dp</dimen>
+</resources>

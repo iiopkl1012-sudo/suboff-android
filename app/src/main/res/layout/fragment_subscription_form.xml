@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    android:id="@+id/formScroll"
+    xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding">
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:id="@+id/back"
+            android:text="@string/back"
+            style="@style/Widget.SubOff.Button.Back" />
+        
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:id="@+id/formTitle"
+            android:text="@string/add"
+            android:textAppearance="@style/Text.SubOff.Title"
+            android:accessibilityHeading="true" />
+        
+        
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg">
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/content_card_padding">
+                <TextView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/service_section"
+                    android:textAppearance="@style/Text.SubOff.SectionLabel"
+                    android:accessibilityHeading="true"
+                    android:layout_marginBottom="@dimen/space_md" />
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:id="@+id/serviceNameLayout"
+                    android:hint="@string/name">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:id="@+id/serviceName"
+                        android:inputType="textCapWords" android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+                
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:id="@+id/categoryLayout"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu" android:hint="@string/category" android:layout_marginTop="@dimen/space_md">
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:id="@+id/category"
+                        android:inputType="none" />
+                </com.google.android.material.textfield.TextInputLayout>
+                
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:id="@+id/paymentAmountLayout"
+                    android:hint="@string/price" android:layout_marginTop="@dimen/space_md">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:id="@+id/paymentAmount"
+                        android:inputType="number" android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+                
+                <TextView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/payment_section"
+                    android:textAppearance="@style/Text.SubOff.SectionLabel"
+                    android:accessibilityHeading="true"
+                    android:layout_marginTop="@dimen/space_lg" />
+                <TextView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/cycle"
+                    android:textAppearance="@style/Text.SubOff.Label"
+                    android:layout_marginTop="@dimen/space_md" />
+                
+                <com.google.android.material.button.MaterialButtonToggleGroup
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:id="@+id/billingCycle"
+                    android:layout_marginTop="@dimen/space_sm" app:selectionRequired="true" app:singleSelection="true">
+                    <com.google.android.material.button.MaterialButton
+                        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                        android:id="@+id/monthlyCycle"
+                        android:text="@string/monthly_cycle"
+                        style="@style/Widget.SubOff.Button.Outline" />
+                    
+                    <com.google.android.material.button.MaterialButton
+                        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                        android:id="@+id/yearlyCycle"
+                        android:text="@string/yearly_cycle"
+                        style="@style/Widget.SubOff.Button.Outline" />
+                </com.google.android.material.button.MaterialButtonToggleGroup>
+                <TextView
+                    android:id="@+id/cycleError"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textAppearance="@style/Text.SubOff.Body"
+                    android:text="@string/required"
+                    android:textColor="@color/error"
+                    android:accessibilityLiveRegion="polite"
+                    android:visibility="gone" />
+                
+                <com.google.android.material.button.MaterialButton
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:id="@+id/baseDate"
+                    android:text="@string/base_date"
+                    style="@style/Widget.SubOff.Button.Outline"
+                    android:layout_marginTop="@dimen/space_sm" app:icon="@drawable/ic_calendar" android:gravity="start|center_vertical" />
+                <TextView
+                    android:id="@+id/baseDateError"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textAppearance="@style/Text.SubOff.Body"
+                    android:textColor="@color/error"
+                    android:accessibilityLiveRegion="polite"
+                    android:visibility="gone" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/billing_basis_help"
+                    android:textAppearance="@style/Text.SubOff.Body" />
+                
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:id="@+id/freeTrial"
+                    android:text="@string/free_trial" android:layout_marginTop="@dimen/space_md" android:minHeight="@dimen/touch" />
+                
+                <com.google.android.material.button.MaterialButton
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:id="@+id/trialEnd"
+                    android:text="@string/trial_end"
+                    style="@style/Widget.SubOff.Button.Outline"
+                    android:layout_marginTop="@dimen/space_sm" app:icon="@drawable/ic_calendar" android:gravity="start|center_vertical" />
+                <TextView
+                    android:id="@+id/trialEndError"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textAppearance="@style/Text.SubOff.Body"
+                    android:textColor="@color/error"
+                    android:accessibilityLiveRegion="polite"
+                    android:visibility="gone" />
+                <TextView
+                    android:id="@+id/pastTrialHint"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textAppearance="@style/Text.SubOff.Body"
+                    android:text="@string/past_trial_hint"
+                    android:accessibilityLiveRegion="polite"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:id="@+id/save"
+            android:text="@string/save"
+            android:layout_marginTop="@dimen/space_lg" />
+        
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:id="@+id/cancel"
+            android:text="@string/cancel"
+            style="@style/Widget.SubOff.Button.Outline"
+            android:layout_marginTop="@dimen/space_sm" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.suboff.android.ui.home.HomeFragment"
+        android:label="@string/home">
+        <action android:id="@+id/homeToList"
+            app:destination="@id/subscriptionListFragment"
+            app:launchSingleTop="true"
+            app:popUpTo="@id/homeFragment"
+            app:popUpToSaveState="true"
+            app:restoreState="true" />
+        <action android:id="@+id/homeToCreate" app:destination="@id/subscriptionFormFragment" />
+        <action android:id="@+id/homeToDetail" app:destination="@id/subscriptionDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/subscriptionListFragment"
+        android:name="com.suboff.android.ui.subscription.SubscriptionListFragment"
+        android:label="@string/subscriptions">
+        <action android:id="@+id/listToCreate" app:destination="@id/subscriptionFormFragment" />
+        <action android:id="@+id/listToDetail" app:destination="@id/subscriptionDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/expenseAnalysisFragment"
+        android:name="com.suboff.android.ui.analysis.ExpenseAnalysisFragment"
+        android:label="@string/analysis">
+        <action android:id="@+id/analysisToDetail" app:destination="@id/subscriptionDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/subscriptionFormFragment"
+        android:name="com.suboff.android.ui.subscription.SubscriptionFormFragment"
+        android:label="@string/add">
+        <argument android:name="subscriptionId" android:defaultValue="0L" app:argType="long" />
+        <argument android:name="editMode" android:defaultValue="false" app:argType="boolean" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/subscriptionDetailFragment"
+        android:name="com.suboff.android.ui.subscription.SubscriptionDetailFragment"
+        android:label="@string/detail">
+        <argument android:name="subscriptionId" android:defaultValue="0L" app:argType="long" />
+        <action android:id="@+id/detailToEdit" app:destination="@id/subscriptionFormFragment">
+            <argument android:name="editMode" android:defaultValue="true" app:argType="boolean" />
+        </action>
+    </fragment>
+</navigation>

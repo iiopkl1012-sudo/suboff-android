@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    android:id="@+id/homeScroll"
+    xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding">
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+            <TextView
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="@string/app_name"
+                android:textAppearance="@style/Text.SubOff.Title"
+                android:accessibilityHeading="true" />
+            
+        </LinearLayout>
+        
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/home_intro"
+            android:textAppearance="@style/Text.SubOff.Body"
+            android:layout_marginTop="@dimen/space_sm" />
+        
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg" app:cardBackgroundColor="@color/hero" app:strokeWidth="@dimen/zero">
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/content_card_padding">
+                <TextView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/expense_monthly"
+                    android:textAppearance="@style/Text.SubOff.Label"
+                    android:textColor="@color/hero_muted" />
+                
+                <TextView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:id="@+id/monthlyTotal"
+                    android:textAppearance="@style/Text.SubOff.Amount"
+                    android:layout_marginTop="@dimen/space_sm" android:textColor="@color/surface" />
+                
+                <TextView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:id="@+id/activeCount"
+                    android:textAppearance="@style/Text.SubOff.Body"
+                    android:layout_marginTop="@dimen/space_sm" android:textColor="@color/hero_muted" />
+                    <TextView
+                        android:id="@+id/expenseSummary"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_md"
+                        android:textAppearance="@style/Text.SubOff.Body" android:textColor="@color/hero_muted" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:id="@+id/homeActions"
+            android:gravity="center_vertical"
+            android:layout_marginTop="@dimen/space_md">
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:id="@+id/addSubscription"
+                android:text="@string/add"
+                app:icon="@drawable/ic_plus" />
+            
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:id="@+id/reviewSubscriptions"
+                android:text="@string/review_cta"
+                style="@style/Widget.SubOff.Button.Outline"
+                android:layout_marginStart="@dimen/space_sm" />
+        </LinearLayout>
+        
+        <include
+            android:id="@+id/homeEmpty"
+            layout="@layout/view_empty_state"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/billingHeading"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/upcoming"
+            android:textAppearance="@style/Text.SubOff.Section"
+            android:layout_marginTop="@dimen/space_section" android:accessibilityHeading="true" />
+        
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:id="@+id/upcomingList" android:layout_marginTop="@dimen/space_md" />
+        <TextView
+            android:id="@+id/upcomingEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/no_upcoming_payment"
+            android:textAppearance="@style/Text.SubOff.Body"
+            android:layout_marginTop="@dimen/space_sm"
+            android:visibility="gone" />
+        
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:id="@+id/trialHeading"
+            android:text="@string/trial_heading"
+            android:textAppearance="@style/Text.SubOff.Section"
+            android:layout_marginTop="@dimen/space_section" android:accessibilityHeading="true" />
+        
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:id="@+id/trialList" android:layout_marginTop="@dimen/space_md" />
+        <TextView
+            android:id="@+id/trialEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/no_upcoming_trial"
+            android:textAppearance="@style/Text.SubOff.Body"
+            android:layout_marginTop="@dimen/space_sm"
+            android:visibility="gone" />
+        
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:id="@+id/reviewsHeading"
+            android:text="@string/review_title"
+            android:textAppearance="@style/Text.SubOff.Section"
+            android:layout_marginTop="@dimen/space_section" android:accessibilityHeading="true" />
+        
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/reviewCard"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md">
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/content_card_padding">
+                <TextView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:id="@+id/reviewSummary"
+                    android:textAppearance="@style/Text.SubOff.Label" />
+                
+                <com.google.android.material.button.MaterialButton
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:id="@+id/reviewFromCard"
+                    android:text="@string/review_cta"
+                    style="@style/Widget.SubOff.Button.Outline"
+                    android:layout_marginTop="@dimen/space_sm" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <LinearLayout
+            android:id="@+id/reviewList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md"
+            android:orientation="vertical" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
